@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174846-F05A-CheonRiordanBellInertia611",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$ and an integer formal power series $g\\in\\mathbb{Z}[[z]]$, set $f=zg$. The Bell-type Riordan graph $G_n(g,zg)$ has vertex set $\\{1,\\ldots,n\\}$ and real adjacency matrix $A$. The diagonal entries are zero. For $1\\le j<i\\le n$, the symmetric entries $A_{ij}=A_{ji}$ are the unique elements of $\\{0,1\\}$ congruent to $[z^{i-2}]g(z)f(z)^{j-1}$ modulo two.\n\nIf $n^+(A)$ and $n^-(A)$ denote the positive and negative inertias, respectively, does\n$$\nn^+(A)\\le n^-(A)\n$$\nhold for every such $n$ and $g$?",
+          "title": "Cheon–Jung–Kitaev–Mojallal Problem 6.11 on Bell-type Riordan graph inertia",
+          "value": "The question asks whether the Bell-type coefficient rule forces a comparison between the two signs in the adjacency spectrum, extending the comparison from the even-series case to arbitrary integer generating series."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$ 和整系数形式幂级数 $g\\in\\mathbb{Z}[[z]]$，令 $f=zg$。贝尔型 Riordan 图 $G_n(g,zg)$ 的顶点集为 $\\{1,\\ldots,n\\}$，实邻接矩阵为 $A$。对角元均为零。对 $1\\le j<i\\le n$，对称位置的元素 $A_{ij}=A_{ji}$ 取 $\\{0,1\\}$ 中与 $[z^{i-2}]g(z)f(z)^{j-1}$ 模二同余的唯一值。\n\n记 $n^+(A)$ 和 $n^-(A)$ 分别为正惯性指数和负惯性指数。是否对每个这样的 $n$ 和 $g$ 都有\n$$\nn^+(A)\\le n^-(A)?\n$$",
+          "title": "Cheon 等第 6.11 题：贝尔型 Riordan 图的正负惯性指数",
+          "value": "原文指出偶形式幂级数给出的图具有相等的正负惯性指数。本题问贝尔型邻接系数规则能否将这两个指数之间的不等式推广到任意整系数生成级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gi-Sang Cheon",
+          "Ji-Hwan Jung",
+          "Sergey Kitaev",
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "arXiv:1801.07021v1, §6, Problem 6.11, printed and PDF p. 25.",
+        "path": "README.md",
+        "prior_credit": "Cheon, Jung, Kitaev and Mojallal pose Problem 6.11 and observe equality when the generating series is even. TrureTuring contributors refute the universal assertion with an order-five example in the cited fixed Lean declaration.",
+        "revision": "4a63c729299c9d87bc7415f95af460a295fc3ead",
+        "sha256": "d45312e224fca01b961d3d92d8eca8551ae540a9ee9b54f4889e65c3a40bb74b"
+      },
+      "state": "preparing",
+      "target_digest": "645cf675f0f5cf4b57724fe25603f719bd0b127a7e7ec870f5e2c1c133979204"
+    }
+  }
 }
