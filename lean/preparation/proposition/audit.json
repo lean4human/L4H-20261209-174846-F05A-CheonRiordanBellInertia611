@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one and the zero series are admissible. The zero series with the Bell pair (0, 0) is an explicit example in Section 2.2.",
+      "clause": "bell-domain",
+      "conclusion": "The comparison is asserted uniformly over the entire Bell-type graph family in Problem 6.11.",
+      "definitions": "Section 2.2 defines Bell type by the pair (g, zg). Lean uses PowerSeries.X * g in both off-diagonal branches.",
+      "dependencies": "Section 2.1 gives the series domain and Section 2.2 supplies the Bell specialization. The target imports Mathlib.",
+      "hypotheses": "Section 2.1 permits any integral Riordan series pair with f(0) = 0, which multiplication by z enforces. Properness is a separate property.",
+      "nonvacuity": "The source includes paths from g = 1 and empty-edge graphs from g = 0, so the quantified family has concrete members.",
+      "quantifiers": "The target ranges over every natural order at least one and every integer formal power series at each order.",
+      "scope_and_credit": "Cheon, Jung, Kitaev and Mojallal ask the unrestricted Bell-type question. The preceding even-series observation concerns a subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices reach the zero branch. At order one every entry lies on the diagonal, giving the one-by-one zero matrix.",
+      "clause": "matrix-and-labels",
+      "conclusion": "The matrix gives the loopless symmetric adjacency of Definition 2.2 and the target supplies its real Hermitian proof.",
+      "definitions": "The definition returns a real n-by-n matrix. The two strict inequality branches are transposes of one another and the remaining branch is zero.",
+      "dependencies": "The matrix and its Hermitian structure use Mathlib. The source conventions come from Section 2 and Definition 2.2.",
+      "hypotheses": "The positive order and integral series are those of the graph family. Real entries are the casts of binary residues off the diagonal.",
+      "nonvacuity": "The label correspondence is a bijection and order one gives a concrete nonempty vertex set with the defined adjacency.",
+      "quantifiers": "Both indices range over all n source labels. Fin n implements the same domain by subtracting one from each label.",
+      "scope_and_credit": "The paper uses one-based labels. The formalization expresses the same adjacency rule in the zero-based Fin n type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Source labels (2,1) extract the constant coefficient with exponent zero. Negative integer coefficients still reduce to a residue in {0,1}.",
+      "clause": "coefficient-parity",
+      "conclusion": "Remainder on integers modulo positive two gives precisely the binary representative of the extracted coefficient, which is then cast to a real entry.",
+      "definitions": "For labels i and j the source extracts degree i−2 from g times f to power j−1. Subtracting one from both labels gives the Lean degree i.val−1 and power j.val.",
+      "dependencies": "Equation (2) fixes the exact extraction and parity. PowerSeries.coeff and integer remainder in the frozen matrix implement these operations.",
+      "hypotheses": "The lower branch requires j.val < i.val, so i.val is at least one and the subtraction is defined in the intended natural range.",
+      "nonvacuity": "At order two with g = 1, the lower branch applies and reads the constant coefficient one from the specialized series.",
+      "quantifiers": "Every strictly lower-triangular pair on the source labels is covered, with the upper triangle filled by symmetry.",
+      "scope_and_credit": "Definition 2.2 and equation (2) supply the published adjacency rule, instantiated at the Bell pair from Section 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails both filters. A repeated nonzero eigenvalue contributes once for each occupied index of its prescribed sign.",
+      "clause": "strict-inertias",
+      "conclusion": "The left filter counts values strictly greater than zero and the right filter counts values strictly less than zero, as in Section 2.4.",
+      "definitions": "The Hermitian eigenvalues are indexed by Fin n with algebraic multiplicity. Equal eigenvalues at different indices each contribute to the filter cardinality.",
+      "dependencies": "Section 2.4 defines the graph spectrum from adjacency. Mathlib provides the indexed spectrum of a real Hermitian matrix.",
+      "hypotheses": "Real symmetry is supplied by riordanBellAdjacency_isHermitian. The counts apply to its full real spectrum, including singular matrices.",
+      "nonvacuity": "For the two-vertex path with g = 1 the adjacency has eigenvalues 1 and −1, so each filter can have a member.",
+      "quantifiers": "For each quantified order and series, Finset.univ enumerates every eigenvalue index of that instance of the adjacency matrix.",
+      "scope_and_credit": "The paper defines positive and negative adjacency inertia. The target implements these counts with indexed eigenvalues and finite-set cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality satisfies the comparison, including 0 ≤ 0 for an empty-edge graph. The order-five example with counts 3 and 2 violates it.",
+      "clause": "inequality-direction",
+      "conclusion": "The positive count is on the left of the non-strict comparison and the negative count is on the right, exactly as printed on page 25.",
+      "definitions": "The two sides are the positive and negative filtered counts of the same real adjacency spectrum.",
+      "dependencies": "The proposition uses the stated adjacency construction and sign counts. The upstream refutation is separate from the frozen target.",
+      "hypotheses": "The hypothesis is positive graph order with Bell-type generation. Neither evenness nor nonsingularity is required by the question.",
+      "nonvacuity": "The source family has both equality examples and, by the fixed upstream declaration, a graph violating the asserted comparison.",
+      "quantifiers": "The inequality must hold for all positive orders and all integral generating series simultaneously, as Problem 6.11 asks.",
+      "scope_and_credit": "The question is due to the four paper authors. The later TrureTuring result gives a counterexample to the same full universal statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0dfd3ae1ab5f27928436ca3ed805dd77a9a2dce76c4c2b7784e37e0f8415483c",
+  "repository": "lean4human/L4H-20261209-174846-F05A-CheonRiordanBellInertia611",
+  "reviewer_operation": "site-review-1gP4U45XEdB8VNXl4toPnPOi9zyQJsArdFYC4vxmSIk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence and closing universal question in the frozen README cover every positive graph order and integer formal series in Problem 6.11. The intervening matrix clauses reproduce Definition 2.2 and equation (2) at the Bell pair, and the assumptions recover the indexed adjacency spectrum of Section 2.4. All strict sign counts, multiplicities, boundary cases and the non-strict comparison are represented in the frozen Lean target. The paper’s even-series equality is a proved special case and the later fixed TrureTuring disproof applies to the full universal claim.",
+  "source_digest": "d45312e224fca01b961d3d92d8eca8551ae540a9ee9b54f4889e65c3a40bb74b",
+  "target_id": "proposition"
+}
