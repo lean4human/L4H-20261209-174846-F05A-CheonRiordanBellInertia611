@@ -34,11 +34,11 @@
         "locator": "arXiv:1801.07021v1, §6, Problem 6.11, printed and PDF p. 25.",
         "path": "README.md",
         "prior_credit": "Cheon, Jung, Kitaev and Mojallal pose Problem 6.11 and observe equality when the generating series is even. TrureTuring contributors refute the universal assertion with an order-five example in the cited fixed Lean declaration.",
-        "revision": "4a63c729299c9d87bc7415f95af460a295fc3ead",
-        "sha256": "d45312e224fca01b961d3d92d8eca8551ae540a9ee9b54f4889e65c3a40bb74b"
+        "revision": "d336577a4b52d5af85c4e9bf26d73352b82b3525",
+        "sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa"
       },
       "state": "preparing",
-      "target_digest": "645cf675f0f5cf4b57724fe25603f719bd0b127a7e7ec870f5e2c1c133979204"
+      "target_digest": "35aad8e4609eb68267b4d6a6d348b68279876b0ac057b387f1514aee05b8c22c"
     }
   }
 }
