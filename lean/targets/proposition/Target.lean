@@ -2,7 +2,7 @@ import Mathlib
 
 /-- Bell-type Riordan adjacency from Definition 2.2 and equation (2).
 The index `i : Fin n` represents the paper's vertex `i.val + 1`. -/
-def riordanBellAdjacency (n : ℕ) (g : PowerSeries ℤ) : Matrix (Fin n) (Fin n) ℝ :=
+noncomputable def riordanBellAdjacency (n : ℕ) (g : PowerSeries ℤ) : Matrix (Fin n) (Fin n) ℝ :=
   fun i j =>
     if j.val < i.val then
       ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)
