@@ -24,6 +24,30 @@
           "value": "原文指出偶形式幂级数给出的图具有相等的正负惯性指数。本题问贝尔型邻接系数规则能否将这两个指数之间的不等式推广到任意整系数生成级数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one, zero and even series, arbitrary signed integer coefficients, odd and even orders, singular graphs, and zero or repeated eigenvalues are all covered by the definitions and quantifiers.",
+        "correspondence": {
+          "conclusion": "The complete positive assertion compares positive inertia ≤ negative inertia for every such graph, exactly the direction of wishpool_target_prop.",
+          "correspondence": "Fin n labels are shifted by one relative to the paper, with coefficients at i.val−1 and powers at j.val. Both spectrum filters count eigenvalue indices and exclude zeros. Adding noncomputable changes executable-code generation only.",
+          "definitions": "For each positive order and integer series g, take f=zg. The diagonal of A is zero and the lower entries are binary residues of coefficient z^(i−2) in g f^(j−1), reflected into the upper triangle. Inertia counts the strict signs of all adjacency eigenvalues with algebraic multiplicity.",
+          "hypotheses": "Every positive integer order and every integer formal power series is admitted. The pair (g,zg) satisfies f(0)=0 automatically. No extra graph property or series restriction is imposed by Problem 6.11.",
+          "reviewer": "site-review-ueyg8WxgzEZ3loVFKHNOok4fs8IUj9JIeNH6eubLmfY",
+          "scope": "This registration covers the single universal question 6.11. The preceding even-series equality is established in the source, and the order-five counterexample is credited to the separate fixed TrureTuring refutation.",
+          "source_statement": "Problem 6.11, page 25, asks whether n+ ≤ n− for any Riordan graph G_n(g,zg). Definition 2.2 and equation (2) on page 3, Section 2.2 on page 5 and Section 2.4 on page 6 supply the definitions."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its adjacency and symmetry helper internally. The proof candidate imports the fixed TrureTuring refutation, with the sign-count definitions and exact bridge to be checked by formal repository CI.",
+        "domains": "Positive natural n, arbitrary PowerSeries ℤ, matrices over ℝ indexed by Fin n, and real Hermitian eigenvalues indexed by Fin n implement the paper’s domains.",
+        "evidence": {
+          "audit_sha256": "864abbb8e6b6c035e428de1d71d39a2bf2d472e4027da99ecba30015d840f112",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b61c643bb7003a3bd1d9b5bc1bbc3b47c06d7895615d4e4106528422d584490f"
+        },
+        "nonvacuity": "The source offers null and path graphs in the Bell family. The fixed upstream result explicitly uses n=5 and g=1+X^3, an admissible Bell-type graph.",
+        "preparer": "site-publication-d336577a4b52d5af85c4e9bf26d73352b82b3525",
+        "reviewer": "site-review-ueyg8WxgzEZ3loVFKHNOok4fs8IUj9JIeNH6eubLmfY",
+        "source_sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa",
+        "target_digest": "35aad8e4609eb68267b4d6a6d348b68279876b0ac057b387f1514aee05b8c22c"
+      },
       "source": {
         "authors": [
           "Gi-Sang Cheon",
@@ -37,7 +61,7 @@
         "revision": "d336577a4b52d5af85c4e9bf26d73352b82b3525",
         "sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35aad8e4609eb68267b4d6a6d348b68279876b0ac057b387f1514aee05b8c22c"
     }
   }
