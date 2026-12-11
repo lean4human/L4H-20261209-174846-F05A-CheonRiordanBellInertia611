@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included and has a zero adjacency matrix. The zero series and arbitrary constant coefficients are included. Order zero is outside the positive graph order convention.",
+      "clause": "domain-bell",
+      "conclusion": "For each such graph the target compares the two strict adjacency inertia counts, as requested on page 25.",
+      "definitions": "The paper defines Bell type by the pair (g,zg). PowerSeries ℤ represents the entire ring of integer formal power series.",
+      "dependencies": "Mathlib supplies natural numbers, integer formal power series and finite real square matrices. The target introduces its own adjacency definition.",
+      "hypotheses": "The order is positive. The Bell specialization automatically has f(0)=0, the Riordan matrix condition from Section 2.1. There is no properness restriction in Problem 6.11.",
+      "nonvacuity": "For example, g=0 supplies a graph for every positive order, and g=1 gives path graphs as listed in Section 2.2.",
+      "quantifiers": "The question uses any Bell-type Riordan graph. Quantifying every positive natural order and every integer series parametrizes every such labelled graph.",
+      "scope_and_credit": "Problem 6.11 is posed by Cheon, Jung, Kitaev and Mojallal in the January 2018 arXiv v1. The even-series observation has smaller scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible lower entry has i.val=1 and j.val=0, hence coefficient zero and exponent zero. At order one only the diagonal branch occurs.",
+      "clause": "adjacency",
+      "conclusion": "Integer remainder modulo positive two produces 0 or 1, whose real cast is the unique binary residue. Equal indices yield zero and exchanging indices gives the same entry, certified by the Hermitian helper.",
+      "definitions": "Fin n index i denotes the paper label i.val + 1. Equation (2) thus becomes coefficient i.val - 1 of g times (X*g) to exponent j.val for a lower triangular entry.",
+      "dependencies": "The target uses Mathlib PowerSeries.coeff, multiplication, X, integer remainder, Matrix and the real conjugate transpose. The helper proves symmetry for every n and g.",
+      "hypotheses": "The branch j.val < i.val ensures i.val is at least one, so natural subtraction i.val - 1 equals the translated nonnegative source exponent. The analogous upper branch uses j.val - 1.",
+      "nonvacuity": "For g=1 the source and target describe the path graph, and the first off-diagonal entry is one whenever the order exceeds one.",
+      "quantifiers": "The matrix is defined for every pair of finite indices and every series at every order. The lower and upper branches cover the two possible unequal orderings.",
+      "scope_and_credit": "The adjacency convention follows Definition 2.2 and equation (2) on page 3 and the Bell family on page 5. Adding noncomputable to the matrix definition addresses code generation while retaining the same mathematical body.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue satisfies neither strict inequality. The one-vertex zero matrix and zero-series matrices give both counts zero.",
+      "clause": "inertia",
+      "conclusion": "Filtering by 0 < eigenvalue counts positive inertia and filtering by eigenvalue < 0 counts negative inertia. Equal repeated eigenvalues are counted once for each eigenvalue index.",
+      "definitions": "The paper orders all n adjacency eigenvalues on page 6. Indexed real eigenvalues in the finite Hermitian spectrum retain multiplicity, and finite-set cardinality counts their indices.",
+      "dependencies": "Mathlib provides Matrix.IsHermitian.eigenvalues indexed by Fin n, and Finset.univ.filter.card supplies the corresponding multiplicity counts.",
+      "hypotheses": "The adjacency is real and symmetric by the explicit matrix rule and Hermitian helper. Therefore its eigenvalues are real, including any repeated or zero values.",
+      "nonvacuity": "The graph on two vertices with g=1 has the source path adjacency and both strictly signed eigenvalues, so the two counting predicates have meaningful instances.",
+      "quantifiers": "Both counts range over every index of the n-entry Hermitian eigenvalue spectrum, for each n and g already universally quantified.",
+      "scope_and_credit": "Section 2.4 page 6 defines adjacency inertias, while Laplacian and signless Laplacian spectra have their own later definitions on the same page. The target uses adjacency inertia.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted, including graphs with both counts zero and the even-generating-series bipartite case mentioned immediately before the question. Odd orders and singular matrices are included.",
+      "clause": "universal-inequality",
+      "conclusion": "The registered proposition has exactly the direction positive inertia ≤ negative inertia. A proof of its negation answers the question negatively.",
+      "definitions": "Here n+ and n− mean the two signed adjacency eigenvalue counts given in Section 2.4 and represented by the two finite index filters.",
+      "dependencies": "The target imports Mathlib. The fixed TrureTuring result gives the separate refutation of the universal claim, with the inertia-count bridge in Solution.lean subject to formal CI.",
+      "hypotheses": "The only restrictions on the parameters are positive order and integer formal series in the Bell specialization. Evenness, properness, io-decomposability and nonsingularity are absent from this question.",
+      "nonvacuity": "The registered upstream refutation selects the admissible order five and series 1+X^3 and obtains positive count three and negative count two. This directly tests the full universal comparison.",
+      "quantifiers": "The source asks about any graph G_n(g,zg). The target universally quantifies every positive natural n and every integer formal power series g.",
+      "scope_and_credit": "The source authors pose the universal question and record equality for even generating functions. The fixed TrureTuring declaration supplies the order-five refutation; the source registration remains open-question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b61c643bb7003a3bd1d9b5bc1bbc3b47c06d7895615d4e4106528422d584490f",
+  "repository": "lean4human/L4H-20261209-174846-F05A-CheonRiordanBellInertia611",
+  "reviewer_operation": "site-review-ueyg8WxgzEZ3loVFKHNOok4fs8IUj9JIeNH6eubLmfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean account for the entire single question in arXiv:1801.07021v1 Problem 6.11. The four clauses cover graph order and series quantification, the symmetric binary coefficient rule including the diagonal, strict sign counts with multiplicity and the final universal inequality. Pages 3, 5, 6 and 25, and the decoded English and Chinese publication text all agree. The source’s even-series observation is a restricted result and is not an additional hypothesis. The corrected target differs from the original solely by noncomputable on the adjacency definition. The source is open-question as of January 2018; the fixed external refutation is separately credited.",
+  "source_digest": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa",
+  "target_id": "proposition"
+}

@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$ and an integer formal power series $g\\in\\mathbb{Z}[[z]]$, set $f=zg$. The Bell-type Riordan graph $G_n(g,zg)$ has vertex set $\\{1,\\ldots,n\\}$ and real adjacency matrix $A$.",
+      "id": "domain-bell",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ (g : PowerSeries ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diagonal entries are zero. For $1\\le j<i\\le n$, the symmetric entries $A_{ij}=A_{ji}$ are the unique elements of $\\{0,1\\}$ congruent to $[z^{i-2}]g(z)f(z)^{j-1}$ modulo two.",
+      "id": "adjacency",
+      "lean_fragment": "noncomputable def riordanBellAdjacency (n : ℕ) (g : PowerSeries ℤ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j =>\n    if j.val < i.val then\n      ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)\n    else if i.val < j.val then\n      ((PowerSeries.coeff (j.val - 1) (g * (PowerSeries.X * g) ^ i.val) % 2 : ℤ) : ℝ)\n    else 0\n\ntheorem riordanBellAdjacency_isHermitian (n : ℕ) (g : PowerSeries ℤ) :\n    (riordanBellAdjacency n g).IsHermitian := by\n  ext i j\n  simp only [Matrix.conjTranspose_apply, star_trivial, riordanBellAdjacency]\n  split_ifs <;> first | rfl | omega\n\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[z^k]$ extracts the coefficient of $z^k$. The two inertias count strictly positive and strictly negative real eigenvalues of $A$, respectively, with algebraic multiplicity. Zero eigenvalues contribute to neither count.",
+      "id": "inertia",
+      "lean_fragment": "(Finset.univ.filter fun i =>\n      0 < (riordanBellAdjacency_isHermitian n g).eigenvalues i).card ≤\n    (Finset.univ.filter fun i =>\n      (riordanBellAdjacency_isHermitian n g).eigenvalues i < 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n^+(A)$ and $n^-(A)$ denote the positive and negative inertias, respectively, does\n$$\nn^+(A)\\le n^-(A)\n$$\nhold for every such $n$ and $g$?",
+      "id": "universal-inequality",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (g : PowerSeries ℤ),\n    (Finset.univ.filter fun i =>\n      0 < (riordanBellAdjacency_isHermitian n g).eigenvalues i).card ≤\n    (Finset.univ.filter fun i =>\n      (riordanBellAdjacency_isHermitian n g).eigenvalues i < 0).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d336577a4b52d5af85c4e9bf26d73352b82b3525",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full universal comparison using the paper’s binary coefficient rule and the indexed Hermitian adjacency spectrum. It supports a proof or refutation of that complete assertion.",
+      "credit": "Gi-Sang Cheon, Ji-Hwan Jung, Sergey Kitaev and Seyed Ahmad Mojallal pose Problem 6.11 in arXiv:1801.07021v1, page 25. TrureTuring contributors give the order-five refutation in RiordanBellInertiaRefutation.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Problem 6.11 asks whether Bell-type Riordan adjacency always has positive inertia at most negative inertia. The paper motivates it by observations about Pascal graphs and equality for an even generating series.",
+      "statement": "For a positive integer $n$ and an integer formal power series $g\\in\\mathbb{Z}[[z]]$, set $f=zg$. The Bell-type Riordan graph $G_n(g,zg)$ has vertex set $\\{1,\\ldots,n\\}$ and real adjacency matrix $A$. The diagonal entries are zero. For $1\\le j<i\\le n$, the symmetric entries $A_{ij}=A_{ji}$ are the unique elements of $\\{0,1\\}$ congruent to $[z^{i-2}]g(z)f(z)^{j-1}$ modulo two.\n\nIf $n^+(A)$ and $n^-(A)$ denote the positive and negative inertias, respectively, does\n$$\nn^+(A)\\le n^-(A)\n$$\nhold for every such $n$ and $g$?",
+      "title": "Cheon–Jung–Kitaev–Mojallal Problem 6.11 on Bell-type Riordan graph inertia"
+    },
+    "zh": {
+      "contribution": "冻结目标完整形式化正整数阶数和任意整系数生成级数上的全称比较，采用原文二元邻接矩阵系数规则和带代数重数的 Hermitian 特征值计数，可以直接接受该命题的证明或否证。",
+      "credit": "Gi-Sang Cheon、Ji-Hwan Jung、Sergey Kitaev 和 Seyed Ahmad Mojallal 于 2018 年 1 月 22 日的 arXiv:1801.07021v1 第 25 页提出第 6.11 题。TrureTuring 贡献者在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 RiordanBellInertiaRefutation.result 中给出五阶反例。",
+      "motivation": "原文以 Pascal 图的计算观察和偶生成级数时正负惯性指数相等的结果为背景，提出贝尔型 Riordan 图的正惯性指数是否始终不超过负惯性指数。",
+      "statement": "对任意正整数 $n$ 和整系数形式幂级数 $g\\in\\mathbb{Z}[[z]]$，令 $f=zg$。贝尔型 Riordan 图 $G_n(g,zg)$ 的顶点集为 $\\{1,\\ldots,n\\}$，实邻接矩阵为 $A$。对角元均为零。对 $1\\le j<i\\le n$，对称位置的元素 $A_{ij}=A_{ji}$ 取 $\\{0,1\\}$ 中与 $[z^{i-2}]g(z)f(z)^{j-1}$ 模二同余的唯一值。\n\n记 $n^+(A)$ 和 $n^-(A)$ 分别为正惯性指数和负惯性指数。是否对每个这样的 $n$ 和 $g$ 都有\n$$\nn^+(A)\\le n^-(A)?\n$$",
+      "title": "Cheon 等第 6.11 题：贝尔型 Riordan 图的正负惯性指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174846-F05A-CheonRiordanBellInertia611",
+  "review_scope": {
+    "boundary_cases": "Order one, zero and even series, arbitrary signed integer coefficients, odd and even orders, singular graphs, and zero or repeated eigenvalues are all covered by the definitions and quantifiers.",
+    "correspondence": {
+      "conclusion": "The complete positive assertion compares positive inertia ≤ negative inertia for every such graph, exactly the direction of wishpool_target_prop.",
+      "correspondence": "Fin n labels are shifted by one relative to the paper, with coefficients at i.val−1 and powers at j.val. Both spectrum filters count eigenvalue indices and exclude zeros. Adding noncomputable changes executable-code generation only.",
+      "definitions": "For each positive order and integer series g, take f=zg. The diagonal of A is zero and the lower entries are binary residues of coefficient z^(i−2) in g f^(j−1), reflected into the upper triangle. Inertia counts the strict signs of all adjacency eigenvalues with algebraic multiplicity.",
+      "hypotheses": "Every positive integer order and every integer formal power series is admitted. The pair (g,zg) satisfies f(0)=0 automatically. No extra graph property or series restriction is imposed by Problem 6.11.",
+      "reviewer": "site-review-ueyg8WxgzEZ3loVFKHNOok4fs8IUj9JIeNH6eubLmfY",
+      "scope": "This registration covers the single universal question 6.11. The preceding even-series equality is established in the source, and the order-five counterexample is credited to the separate fixed TrureTuring refutation.",
+      "source_statement": "Problem 6.11, page 25, asks whether n+ ≤ n− for any Riordan graph G_n(g,zg). Definition 2.2 and equation (2) on page 3, Section 2.2 on page 5 and Section 2.4 on page 6 supply the definitions."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its adjacency and symmetry helper internally. The proof candidate imports the fixed TrureTuring refutation, with the sign-count definitions and exact bridge to be checked by formal repository CI.",
+    "domains": "Positive natural n, arbitrary PowerSeries ℤ, matrices over ℝ indexed by Fin n, and real Hermitian eigenvalues indexed by Fin n implement the paper’s domains.",
+    "nonvacuity": "The source offers null and path graphs in the Bell family. The fixed upstream result explicitly uses n=5 and g=1+X^3, an admissible Bell-type graph.",
+    "preparer": "site-publication-d336577a4b52d5af85c4e9bf26d73352b82b3525",
+    "reviewer": "site-review-ueyg8WxgzEZ3loVFKHNOok4fs8IUj9JIeNH6eubLmfY",
+    "source_sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa",
+    "target_digest": "35aad8e4609eb68267b4d6a6d348b68279876b0ac057b387f1514aee05b8c22c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gi-Sang Cheon",
+      "Ji-Hwan Jung",
+      "Sergey Kitaev",
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "arXiv:1801.07021v1, §6, Problem 6.11, printed and PDF p. 25.",
+    "path": "README.md",
+    "prior_credit": "Cheon, Jung, Kitaev and Mojallal pose Problem 6.11 and observe equality when the generating series is even. TrureTuring contributors refute the universal assertion with an order-five example in the cited fixed Lean declaration.",
+    "revision": "d336577a4b52d5af85c4e9bf26d73352b82b3525",
+    "sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa"
+  },
+  "source_digest": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa",
+  "sources": {
+    "README.md": {
+      "sha256": "7b5199a3011eb19fe5f108458e4d24cdc9678219f9d99bbce4b9b4e45d8a63aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Bell-type Riordan adjacency from Definition 2.2 and equation (2).\nThe index `i : Fin n` represents the paper's vertex `i.val + 1`. -/\nnoncomputable def riordanBellAdjacency (n : ℕ) (g : PowerSeries ℤ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j =>\n    if j.val < i.val then\n      ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)\n    else if i.val < j.val then\n      ((PowerSeries.coeff (j.val - 1) (g * (PowerSeries.X * g) ^ i.val) % 2 : ℤ) : ℝ)\n    else 0\n\ntheorem riordanBellAdjacency_isHermitian (n : ℕ) (g : PowerSeries ℤ) :\n    (riordanBellAdjacency n g).IsHermitian := by\n  ext i j\n  simp only [Matrix.conjTranspose_apply, star_trivial, riordanBellAdjacency]\n  split_ifs <;> first | rfl | omega\n\n/-- Cheon–Jung–Kitaev–Mojallal, arXiv:1801.07021v1, Problem 6.11.\nThe indexed Hermitian spectrum retains algebraic multiplicity. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (g : PowerSeries ℤ),\n    (Finset.univ.filter fun i =>\n      0 < (riordanBellAdjacency_isHermitian n g).eigenvalues i).card ≤\n    (Finset.univ.filter fun i =>\n      (riordanBellAdjacency_isHermitian n g).eigenvalues i < 0).card\n",
+    "state": "preparing",
+    "target_digest": "35aad8e4609eb68267b4d6a6d348b68279876b0ac057b387f1514aee05b8c22c"
+  },
+  "target_id": "proposition"
+}
